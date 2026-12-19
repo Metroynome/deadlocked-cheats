@@ -1,0 +1,135 @@
+Sarathos MP full body physics investigation
+
+The full callbacks are not compatible replacement entry points.
+Puma loads VehicleBase from pvar+0x2d0 at 0x00456360. Hoverbike
+loads it from pvar+0x170 at 0x00465278. Replacing the pointer in
+VehicleInterface would feed each function the other vehicle's
+layout. Copying the VehicleBase pointer alone would still leave all
+the other private fields, timers, flags, and collision geometry wrong.
+
+There are also side effects below the interface callback:
+- Puma 0x00456300 calls collision damage and sound at 0x00457b4c
+  and 0x00457b68, and again at 0x00457cd8 and 0x00457cf4.
+- Hoverbike 0x00465250 calls mount effects and sound. Its 0x00464938
+  movement pipeline includes a particle call at 0x0046307c and sound
+  at 0x004643d0. The collision stage sends a vehicle message at
+  0x00461dfc, applies damage, and plays its own impact sound.
+
+body-motion.c isolates the Hoverbike's acceleration, lateral response,
+basis projection/reconstruction, and speed clamp (0x00463ed0,
+0x00464028, 0x00464178, 0x00463f50). It consumes neutral velocity, basis
+and normalized controls. It doesn't read either vehicle's private data
+or fire sound, particle, weapon, damage, or network events. This is a
+candidate C extraction: VU rounding and the float-to-instruction
+mapping still need retail validation.
+
+The full swap requires doing the same for both vehicles' steering,
+ground contact, air handling, suspension, and collision response,
+then connecting those body steps to receiver inputs, private state
+and collision geometry. Native event sites must run once with the
+receiver's own sound, effect and weapon handlers. No full body adapter
+is registered yet.
+
+For a Sarathos MP test of speed and acceleration tuning in both directions:
+
+  sh build.sh -DPUMA_HAS_HOVERBIKE_PHYSICS=true -DHOVERBIKE_HAS_PUMA_PHYSICS=true \
+    -DPUMA_ACCELERATION_PROFILE=HOVERBIKE -DHOVERBIKE_ACCELERATION_PROFILE=PUMA
+
+The acceleration selectors transplant the normal forward and reverse
+coefficients into the receiver's native controller. Puma applies its
+ramp through AccelDelt, while Hoverbike uses its own input curve and
+velocity step. Boost, opposite-direction braking, coasting, steering,
+contact and suspension use receiver logic. The acceleration selectors
+can be used independently of the speed selectors.
+
+Experimental rollover limits (both vehicles):
+
+  sh build.sh -DPUMA_BODY_PHYSICS_PROFILE=ROLLOVER_TEST \
+    -DHOVERBIKE_BODY_PHYSICS_PROFILE=ROLLOVER_TEST
+
+Puma's final pitch and roll stops change from 50 to 180 degrees.
+Hoverbike's pitch and roll stops change from 45 to 180 degrees. The
+original contact, angular impulse and self-righting logic still run.
+This test checks whether native impacts can now roll the vehicles past
+vertical. It does not add a new rigid-body solver or roof contact model.
+
+To also retain more angular velocity between updates, append:
+
+  -DPUMA_ANGULAR_DYNAMICS_PROFILE=IMPACT_MOMENTUM \
+  -DHOVERBIKE_ANGULAR_DYNAMICS_PROFILE=IMPACT_MOMENTUM
+
+Puma retains 92% of pitch and roll angular velocity per update
+(stock about 67%). Hoverbike retains 96% of pitch angular velocity
+in its ground-contact controller (stock 85%). Hoverbike roll and
+the two vehicles' recovery controllers still use their original
+logic. The 92% and 96% coefficients are experimental Deadlocked
+tuning values, independent of Halo 2's source and game data.
+
+Puma powerslide handling experiment
+
+  sh build.sh -DPUMA_HANDLING_PROFILE=POWERSLIDE
+
+Halo 2's Warthog has a dedicated e-brake for powersliding. Its vehicle
+tag schema separates steering limits, speed-dependent steering,
+drivetrain gearing and per-contact e-brake friction. This Puma profile
+uses Deadlocked's existing slide input and controller. It raises the
+forward target multiplier while the slide input is held from 0.80 to
+0.90, and raises the two turn response scalars during an active slide
+from 1.15 to 1.25. Normal steering and input mappings are untouched.
+Independent of the rollover and angular momentum profiles.
+
+Puma cornering rollover experiment
+
+  sh build.sh -DPUMA_BODY_PHYSICS_PROFILE=CORNERING_ROLLOVER \
+    -DPUMA_ANGULAR_DYNAMICS_PROFILE=IMPACT_MOMENTUM
+
+Includes the expanded pitch and roll limits. The stock Puma applies
+opposing inputs to the left and right suspension points during a turn.
+This raises the magnitude of those inputs from 0.30 to 0.65 in both
+directions. The existing calculation multiplies by signed forward speed
+and yaw rate, so the effect builds with cornering speed and is absent
+while stationary. This does not force the body to rotate or guarantee
+wheel lift on flat ground.
+
+References
+https://halo.wiki.gallery/images/7/76/H2_Human_Manual.pdf#page=10
+https://github.com/TheGuardians/TagTool/blob/master/TagTool/Tags/Definitions/Gen2/Vehicle.cs
+
+Rigid-body replacement work
+
+rigid-body.c integrates a body with a gravity vector, diagonal inertia
+in body space and quaternion orientation. It resolves world contacts
+with unilateral normal impulses and separate longitudinal and lateral
+grip. An impulse away from the center of mass also changes angular
+velocity. Wheel contacts can request drive, coast or brake, while hull
+contacts use the same impulse path regardless of body orientation.
+
+The initial solver takes world-space contacts supplied by its caller.
+For Sarathos Puma, the original update calls the collision routine at
+0x00457e40 and commits position at 0x00457e84. Wiring the solver there
+requires producing wheel and hull contact points before that commit
+and ensuring collision damage and effects still fire once. VU movement
+uses per-update displacement, while this solver uses per-second
+velocity. The adapter also needs to convert orientation back for the
+Moby and its attachments and avoid the stock final attitude clamps.
+
+The solver currently makes one sequential pass over static contacts.
+Suspension travel, moving bodies and persistent contact solving are
+outside the input model. The PNACH profiles above run the stock update
+with instruction patches and do not call this solver.
+
+Hoverbike suspension
+
+physicsStepHoverbike takes valid hover probes separately from hull
+contacts. Each probe applies bounded spring and damper force at its
+attachment point. A missed probe or one moving away fast enough supplies
+no lift. The hull still collides when the bike is sideways or inverted.
+The caller must supply real hull contacts and reject hover probes that
+face away from the surface.
+
+In Sarathos MP the Hoverbike probes ground in 0x004627a8 and integrates
+at 0x00464a34 through 0x00464a4c. Its following collision stage
+(0x00461b98) mixes response with damage, impact sounds and a network
+message. The live adapter needs to separate or reuse those event paths
+and feed verified probe and hull contacts to the solver. No stock
+Hoverbike code is hooked by this implementation yet.

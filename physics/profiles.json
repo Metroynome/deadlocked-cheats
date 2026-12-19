@@ -1,0 +1,166 @@
+{
+  "profiles": {
+    "PUMA": {
+      "forward": 20,
+      "reverse": 10,
+      "acceleration": {
+        "forward": "0x3c75c28f",
+        "reverse": "0x3cdd2f1b"
+      }
+    },
+    "HOVERBIKE": {
+      "forward": 24,
+      "reverse": 8,
+      "acceleration": {
+        "forward": "0x3c1f49f5",
+        "reverse": "0x3c088889"
+      }
+    }
+  },
+  "receivers": {
+    "PUMA": {
+      "slot": "0x003867a4",
+      "callback": "0x00456300",
+      "acceleration_sites": [
+        {"address": "0x004566d8", "rate": "forward", "format": "lui_ori"},
+        {"address": "0x00456978", "rate": "forward", "format": "lui_ori"},
+        {"address": "0x004568d4", "rate": "reverse", "format": "lui_ori"}
+      ],
+      "sites": [
+        {
+          "address": "0x00456618",
+          "speed": "forward",
+          "format": "lui"
+        },
+        {
+          "address": "0x004568ac",
+          "speed": "reverse",
+          "format": "lui",
+          "scale": -1
+        }
+      ]
+    },
+    "HOVERBIKE": {
+      "slot": "0x00386c84",
+      "callback": "0x00465250",
+      "acceleration_sites": [
+        {"address": "0x00464110", "rate": "forward", "format": "lui_ori"},
+        {"address": "0x004640c4", "rate": "reverse", "format": "lui_ori"}
+      ],
+      "sites": [
+        {
+          "address": "0x004640e0",
+          "speed": "reverse",
+          "format": "lui_ori",
+          "scale": -1,
+          "divisor": 60
+        },
+        {
+          "address": "0x00464128",
+          "speed": "forward",
+          "format": "lui_ori",
+          "scale": -1,
+          "divisor": 60
+        },
+        {
+          "address": "0x00464138",
+          "speed": "forward",
+          "format": "lui_ori",
+          "divisor": 60
+        }
+      ]
+    }
+  },
+  "pending_modules": {
+    "body_physics": {
+      "HOVERSHIP": "Requires a flight controller adapter for the receiver's state, inputs and collision."
+    },
+    "primary_shot": {
+      "LANDSTALKER_MORTAR": "Requires a mortar spawn adapter for the receiver's driver, muzzle and projectile ownership."
+    },
+    "passenger_shot": {
+      "LANDSTALKER_MORTAR": "Requires a mortar spawn adapter for the receiver's passenger and muzzle."
+    }
+  },
+  "verified_adapters": {
+    "PUMA.body_physics.CORNERING_ROLLOVER": {
+      "slot": "0x003867a4",
+      "callback": "0x00456300",
+      "base_profile": "ROLLOVER_TEST",
+      "writes": [
+        {"address": "0x00457234", "word": "0x3c01bf26"},
+        {"address": "0x00457238", "word": "0x34216666"},
+        {"address": "0x004572b4", "word": "0x3c01bf26"},
+        {"address": "0x004572b8", "word": "0x34216666"}
+      ]
+    },
+    "PUMA.handling.POWERSLIDE": {
+      "slot": "0x003867a4",
+      "callback": "0x00456300",
+      "writes": [
+        {"address": "0x0045671c", "word": "0x3c013f66"},
+        {"address": "0x00456720", "word": "0x34216666"},
+        {"address": "0x0045703c", "word": "0x3c013fa0"},
+        {"address": "0x00457040", "word": "0x34210000"}
+      ]
+    },
+    "PUMA.angular_dynamics.IMPACT_MOMENTUM": {
+      "slot": "0x003867a4",
+      "callback": "0x00456300",
+      "writes": [
+        {"address": "0x00458244", "word": "0x3c013da3"},
+        {"address": "0x00458248", "word": "0x3421d70a"}
+      ]
+    },
+    "HOVERBIKE.angular_dynamics.IMPACT_MOMENTUM": {
+      "slot": "0x00386c84",
+      "callback": "0x00465250",
+      "writes": [
+        {"address": "0x004634d4", "word": "0x3c013f75"},
+        {"address": "0x004634d8", "word": "0x3421c28f"}
+      ]
+    },
+    "PUMA.body_physics.ROLLOVER_TEST": {
+      "slot": "0x003867a4",
+      "callback": "0x00456300",
+      "writes": [
+        {"address": "0x00458304", "word": "0x3c014049"},
+        {"address": "0x00458308", "word": "0x34210fdb"},
+        {"address": "0x00458324", "word": "0x3c01c049"},
+        {"address": "0x00458328", "word": "0x34210fdb"},
+        {"address": "0x00458380", "word": "0x3c014049"},
+        {"address": "0x00458384", "word": "0x34210fdb"},
+        {"address": "0x004583a0", "word": "0x3c01c049"},
+        {"address": "0x004583a4", "word": "0x34210fdb"}
+      ]
+    },
+    "HOVERBIKE.body_physics.ROLLOVER_TEST": {
+      "slot": "0x00386c84",
+      "callback": "0x00465250",
+      "writes": [
+        {"address": "0x00463be8", "word": "0x3c014049"},
+        {"address": "0x00463bec", "word": "0x34210fdb"},
+        {"address": "0x00463c00", "word": "0x3c01c049"},
+        {"address": "0x00463c04", "word": "0x34210fdb"},
+        {"address": "0x00463628", "word": "0x3c014049"},
+        {"address": "0x0046362c", "word": "0x34210fdb"},
+        {"address": "0x00463638", "word": "0x3c01c049"},
+        {"address": "0x0046363c", "word": "0x34210fdb"}
+      ]
+    }
+  },
+  "sarathos_donor_evidence": {
+    "HOVERSHIP": {
+      "moby_class": "0x20ae",
+      "initializer": "0x004741a0",
+      "main_update_candidate": "0x00474898"
+    },
+    "LANDSTALKER_MORTAR": {
+      "vehicle_class": "0x2038",
+      "vehicle_initializer": "0x004795a8",
+      "attack_caller": "0x0047c0a8",
+      "projectile_spawn": "0x004898d0",
+      "projectile_class": "0x2052"
+    }
+  }
+}
