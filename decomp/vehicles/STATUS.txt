@@ -1,0 +1,116 @@
+Vehicle decompilation â€” initial recovery
+Target: /Ratchet 4/PS2/NTSC-U/Deadlocked_mp_sarathos_dm_eeMemory.bin.moose
+Architecture: PS2 Emotion Engine, r5900 little endian, 32-bit pointers.
+Addresses here belong only to this Sarathos MP dump.
+
+STATUS
+This is an initial source recovery, not a complete 1:1 Puma replacement.
+27 functions have C bodies; 18 match their captured retail instruction bytes
+Eleven match with ee-gcc 3.2.3 -O2 -G0 -fno-builtin. The lock-in, exit height, team friendliness, and grounded driver callbacks match with ee-gcc 2.9-991111-01 and the same flags. Retail calls are resolved in the comparison ELF. See evidence/matching.json.
+The match claim is limited to those function bodies, including return delay
+slots. It does not establish linked-image identity, runtime behavior, or
+matching of any unfinished function. No runtime hooks have been installed.
+The other three requested vehicle modules are intentionally not implemented.
+
+TYPE INVENTORY
+evidence/dltypes.txt contains the original declarations for:
+tDR_Profile, tDR_PositionHistory, tDR_Vars, Vehicle, VehicleBase,
+VehicleInterface_t, VehicleSpawnPadInterface_t,
+SpiderTankControllerInterface_t, SpiderTankMainInterface_t, VehicleMaster,
+tNW_VehiclePosRotUpdateMessage, update10094 (spawn effect),
+update8248 (Landstalker).
+No tDR_Driver or Puma update8292 definition exists in this dltypes.txt.
+The core layouts are reused from libdl through shared.h typedefs.
+The Puma private-variable declaration is a verified prefix view with unknown
+bytes explicitly opaque, not a fabricated full layout.
+124 compile-time PS2 ABI checks passed (evidence/abi-check.c).
+Library API note: this checkout declares mobySpawn and mobyDestroy in moby.h;
+it does not currently declare the mobyCreate spelling mentioned in the request.
+
+PUMA INTERFACE: 0x00386710, size 0xd0, interface type 6
+The iVehicleType field is 0. Do not confuse it with the interface ID.
+88 GetVehicleBase              00453740
+8c SetAsUnspawned              NULL
+90 ReinitPhysics               00454530
+94 UpdatePhysics               00456300
+98 DamageReact                 00453750
+9c UpdateLocalDriverAttack     004538d8
+a0 UpdatePassenger             00459be8
+a4 UpdateRemoteVehicle         00458558
+a8 UpdateVisuals               004599a8
+ac GetExitGroundHeight         0045b190
+b0 CheckSpecialEnterRules      0045b1a8
+b4 CheckSpecialExitRules       0045b1b8
+b8 GetJustExitedPlayer         NULL
+bc SetAutoSpawn                0045b1c8
+c0 GetCamera29Pitch            NULL
+c4 HandleSpecialDamageRules    NULL
+c8 IsPlayerLockedIn            0045b1d8
+
+The Ghidra name M8292_Update_Puma at 0x00459be8 is misleading:
+the actual interface slot is UpdatePassenger. It is NOT the main Moby update.
+Do not use that label to patch the Moby's pUpdate.
+Primary/secondary shot handlers: 0x0045bcb8 and 0x0045c100.
+Shared shot queuing routines 0x0061d888/0x0061d980 are used by other vehicles;
+their Puma_* Ghidra labels do not establish exclusive ownership.
+
+SHARED VEHICLEBASE VTABLE: 0x0038d560, size 0x28
+0x00 header0             NULL
+0x04 header1             NULL
+0x08 InitInstance        0x005cf2e0 (empty original method; recovered)
+0x0c Update              0x005cf2e8 (empty original method; recovered)
+0x10 GetMoby             0x0061bf80 (recovered)
+0x14 HandleEvent         0x006160c8 (unfinished; 16 network-event cases)
+0x18 NotifyChildSpawned  0x005cf2c8 (empty inherited method; recovered)
+0x1c FriendlyToTeam      0x0061bf50 (C recovered; nonmatching)
+0x20 GetTeam             0x0061bf78 (recovered)
+0x24 end                NULL
+The method signatures of unused empty methods still require caller validation;
+their emitted empty bodies do not prove argument types.
+
+OTHER REGISTERED INTERFACES
+The seven-entry array at 0x0035df68 contains:
+[0] 0x00386710, [1] NULL, [2] 0x0037fd10, [3] NULL,
+[4] NULL, [5] NULL, [6] 0x00386bf0.
+The latter two tables have been captured, but their Moby-class association
+still needs validation before labeling either as Hoverbike.
+Hovership/Landstalker code must be sourced from dumps that contain them,
+not inferred from a missing entry in Sarathos.
+
+NEXT RECOVERY WORK
+- Validate and byte-match the C candidate for Puma's main Moby update at 0x0045b510, referenced by the retail table at 0x002499dc.
+- Validate and byte-match the C candidates for initialization, ReinitPhysics, DamageReact and remote movement. Recover driver/passenger updates,
+  visuals, physics, tire effects and projectile handlers.
+- Recover VehicleBase::HandleEvent from disassembly, not raw pseudocode.
+- Resolve VU lane masks, MMI value transfers and scalar/128-bit calling
+  conventions. The raw decompiler output contains known artifacts.
+- Match the remaining nine C functions, then each additional function.
+- Link at original addresses and perform a full slot/image comparison before
+  describing an integrated replacement as 1:1.
+
+BUILD / VERIFY
+From vehicles/ on a POSIX host with Python 3 and PS2SDK:
+  EE_CC=/path/to/ee-gcc PS2SDK=/path/to/ps2sdk sh evidence/build.sh
+LIBDL_INCLUDE may override the default repository library include directory.
+The verifier returns failure while any recovered function is nonmatching.
+No differences are masked and no original instruction bytes replace C output.
+
+Set EE_MATCH_CC to ee-gcc 2.9-991111-01 and EE_AS and EE_LD to the PS2 assembler and linker
+to include the historical object in byte verification. The cheat build
+continues to use the default compiler and the tested exit-height callback.
+
+The update8292 candidate still calls retail physics and post-update routines.
+Validate the scripted turret quaternion lanes and VU math before enabling it.
+The cheat generator still emits the tested exit ground height callback only.
+
+Front/rear wheel compression, the visual-update callback and spawn ground
+alignment now compile as C candidates. They still differ from retail, and
+the visual callback still calls the retail effect and visual-stage helpers.
+
+Set EE_CAMERA_CC to ee-gcc 2.96 to verify the passenger camera position helper.
+The verification build swaps two independent moves in the compiler output
+and compares the fully linked function as-is, including the resolved call.
+
+Tire cleanup and collision activation now match after checked scheduling
+of compiler-emitted code. The 108-byte collision span includes an unreachable
+alignment word that Ghidra omits from its instruction count.

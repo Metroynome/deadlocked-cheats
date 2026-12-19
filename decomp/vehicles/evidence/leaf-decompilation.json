@@ -1,0 +1,199 @@
+{
+  "program": "Deadlocked_mp_sarathos_dm_eeMemory.bin",
+  "functions": {
+    "00453740": {
+      "name": "FUN_00453740",
+      "size": 12,
+      "address": "00453740",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nundefined4 FUN_00453740(int param_1)\r\n\r\n{\r\n  return *(undefined4 *)(*(int *)(param_1 + 0xac) + 0x2d0);\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0045b190": {
+      "name": "FUN_0045b190",
+      "size": 20,
+      "address": "0045b190",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nfloat FUN_0045b190(int param_1)\r\n\r\n{\r\n  return *(float *)(param_1 + 0x18) - 0.5;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0045b1a8": {
+      "name": "FUN_0045b1a8",
+      "size": 16,
+      "address": "0045b1a8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nbool FUN_0045b1a8(int param_1)\r\n\r\n{\r\n  return *(char *)(*(int *)(param_1 + 0xac) + 0x2d5) == '\\0';\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0045b1b8": {
+      "name": "FUN_0045b1b8",
+      "size": 16,
+      "address": "0045b1b8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nbool FUN_0045b1b8(int param_1)\r\n\r\n{\r\n  return *(char *)(*(int *)(param_1 + 0xac) + 0x335) == '\\0';\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0045b1c8": {
+      "name": "FUN_0045b1c8",
+      "size": 12,
+      "address": "0045b1c8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nvoid FUN_0045b1c8(int param_1,undefined1 param_2)\r\n\r\n{\r\n  *(undefined1 *)(*(int *)(param_1 + 0xac) + 0x2d4) = param_2;\r\n  return;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0045b1d8": {
+      "name": "FUN_0045b1d8",
+      "size": 48,
+      "address": "0045b1d8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nbool FUN_0045b1d8(int param_1)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  \r\n  iVar2 = *(int *)(param_1 + 0xac);\r\n  if (*(int *)(*(int *)(iVar2 + 0x2d0) + 0x2b8) == 0) {\r\n    if (*(int *)(*(int *)(iVar2 + 0x2d0) + 700) == 0) {\r\n      return false;\r\n    }\r\n    cVar1 = *(char *)(iVar2 + 0x335);\r\n  }\r\n  else {\r\n    cVar1 = *(char *)(iVar2 + 0x335);\r\n  }\r\n  return cVar1 != '\\0';\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "005cf2e0": {
+      "name": "FUN_005cf2e0",
+      "size": 4,
+      "address": "005cf2e0",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nvoid FUN_005cf2e0(void)\r\n\r\n{\r\n  return;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "005cf2e8": {
+      "name": "FUN_005cf2e8",
+      "size": 8,
+      "address": "005cf2e8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nvoid FUN_005cf2e8(void)\r\n\r\n{\r\n  return;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0061bf50": {
+      "name": "FUN_0061bf50",
+      "size": 36,
+      "address": "0061bf50",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nbool FUN_0061bf50(int param_1,int param_2)\r\n\r\n{\r\n  return *(int *)(param_1 + 0x30c) != 10 && *(int *)(param_1 + 0x30c) == param_2;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0061bf78": {
+      "name": "FUN_0061bf78",
+      "size": 8,
+      "address": "0061bf78",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nundefined4 FUN_0061bf78(int param_1)\r\n\r\n{\r\n  return *(undefined4 *)(param_1 + 0x30c);\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "0061bf80": {
+      "name": "FUN_0061bf80",
+      "size": 8,
+      "address": "0061bf80",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nundefined4 FUN_0061bf80(int param_1)\r\n\r\n{\r\n  return *(undefined4 *)(param_1 + 0x2b0);\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    },
+    "005cf2c8": {
+      "name": "FUN_005cf2c8",
+      "size": 8,
+      "address": "005cf2c8",
+      "language_id": "r5900:LE:32:default",
+      "variant": "PS2",
+      "decompiled_code": "\r\nvoid FUN_005cf2c8(void)\r\n\r\n{\r\n  return;\r\n}\r\n\r\n",
+      "revision": {
+        "token": "1792630841295:8d69acb2:125",
+        "epoch": "8d69acb2",
+        "modification_number": 125,
+        "saved_time": 1792630841295,
+        "unsaved_changes": true,
+        "decompiled": true
+      }
+    }
+  },
+  "count": 12,
+  "requested": 12
+}

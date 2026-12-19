@@ -1,0 +1,96 @@
+{
+  "program": "Deadlocked_mp_sarathos_dm_eeMemory.bin",
+  "name": "HandleEvent",
+  "size": 2260,
+  "address": "006160c8",
+  "language_id": "r5900:LE:32:default",
+  "variant": "PS2",
+  "decompiled_code": "\r\n// Library Function - Single Match\r\n//  HandleEvent\r\n// \r\n// Libraries: test 1 a, test 2 b\r\n\r\nvoid VehicleBase::HandleEvent(undefined8 param_1,uint *param_2)\r\n\r\n{\r\n  code *pcVar1;\r\n  undefined4 uVar2;\r\n  undefined4 uVar3;\r\n  undefined1 in_zero_qw [16];\r\n  Hero *pHVar4;\r\n  int iVar5;\r\n  int iVar6;\r\n  long lVar7;\r\n  undefined8 uVar8;\r\n  undefined8 extraout_v0_udw;\r\n  undefined8 extraout_v0_udw_00;\r\n  undefined1 auVar9 [16];\r\n  undefined8 in_a0_udw;\r\n  uint *puVar10;\r\n  undefined8 uVar11;\r\n  uint uVar12;\r\n  undefined1 (*pauVar13) [16];\r\n  int iVar14;\r\n  float fVar15;\r\n  int iVar16;\r\n  float fVar17;\r\n  undefined1 in_vf0 [16];\r\n  undefined1 auVar18 [16];\r\n  undefined1 auVar19 [16];\r\n  undefined1 auVar20 [16];\r\n  undefined4 uVar21;\r\n  uint local_c0 [4];\r\n  undefined1 local_b0 [16];\r\n  undefined1 local_a0 [16];\r\n  undefined4 local_90;\r\n  undefined4 uStack_8c;\r\n  undefined4 uStack_88;\r\n  undefined4 uStack_84;\r\n  undefined4 local_80;\r\n  undefined4 uStack_7c;\r\n  undefined4 uStack_78;\r\n  undefined4 uStack_74;\r\n  undefined1 local_70 [16];\r\n  undefined1 local_60 [16];\r\n  \r\n  uVar12 = param_2[2];\r\n  GuberEvent::read((int)param_2,local_c0,4);\r\n  pHVar4 = (Hero *)GB_GetHeroFromUID(local_c0[0]);\r\n  switch(*param_2 & 0xf) {\r\n  case 0:\r\n    if (pHVar4 == (Hero *)0x0) {\r\n      return;\r\n    }\r\n    if ((char)tNW_Info.SessionMasterClientIndex == '\\0') {\r\n      return;\r\n    }\r\n    uVar8 = GB_GetVehicleFromUID(uVar12);\r\n    iVar6 = (int)uVar8;\r\n    if (0 < *(int *)(iVar6 + 0x2f8)) {\r\n      return;\r\n    }\r\n    if (*(int *)(iVar6 + 0x2b8) != 0) {\r\n      return;\r\n    }\r\n    *(undefined4 *)(iVar6 + 0x2f8) = 300;\r\n    uVar11 = 9;\r\n    goto LAB_006166e8;\r\n  case 1:\r\n    if (pHVar4 == (Hero *)0x0) {\r\n      return;\r\n    }\r\n    if ((char)tNW_Info.SessionMasterClientIndex == '\\0') {\r\n      return;\r\n    }\r\n    uVar8 = GB_GetVehicleFromUID(uVar12);\r\n    iVar6 = (int)uVar8;\r\n    if (0 < *(int *)(iVar6 + 0x300)) {\r\n      return;\r\n    }\r\n    if (*(int *)(iVar6 + 700) != 0) {\r\n      return;\r\n    }\r\n    *(undefined4 *)(iVar6 + 0x300) = 300;\r\n    uVar11 = 10;\r\nLAB_006166e8:\r\n    GB_VehicleSendMessage\r\n              (uVar8,local_c0[0],uVar11,**(undefined4 **)((int)&DAT_00002f28 + (int)pHVar4));\r\n    break;\r\n  case 2:\r\n    if (pHVar4 != (Hero *)0x0) {\r\n      ClearLocalPlayersWithThisFlag(1,uVar12);\r\n      lVar7 = GB_GetVehicleFromUID(uVar12);\r\n      iVar6 = (int)lVar7;\r\n      if ((g_gameType == 1) && (pHVar4->isLocal != '\\0')) {\r\n        if (lVar7 == 0) {\r\n          uRam000002f8 = 0;\r\n          return;\r\n        }\r\n        if ((*(int *)(iVar6 + 0x324) != 0) && (*(int *)(*(int *)(iVar6 + 0x324) + 0x34) != 0)) {\r\n          Help_QueueMessageOnce(0x333e,0x789,2);\r\n        }\r\n      }\r\n      *(undefined4 *)(iVar6 + 0x2f8) = 0;\r\n      if ((lVar7 != 0) && (*(int *)(iVar6 + 0x2b8) == 0)) {\r\n        if (pHVar4 == *(Hero **)(iVar6 + 700)) {\r\n          GB_VehicleExitPassenger(lVar7,pHVar4,0,0);\r\n          *(Hero **)(iVar6 + 0x328) = pHVar4;\r\n        }\r\n        GB_VehicleAssignDriver(lVar7,pHVar4);\r\n      }\r\n    }\r\n    break;\r\n  case 3:\r\n    if (pHVar4 != (Hero *)0x0) {\r\n      ClearLocalPlayersWithThisFlag(2,uVar12);\r\n      lVar7 = GB_GetVehicleFromUID(uVar12);\r\n      if (lVar7 != 0) {\r\n        iVar6 = (int)lVar7;\r\n        *(undefined4 *)(iVar6 + 0x300) = 0;\r\n        if (*(int *)(iVar6 + 700) == 0) {\r\n          if (*(Hero **)(iVar6 + 0x2b8) == pHVar4) {\r\n            if (pHVar4->isLocal != '\\0') {\r\n              iVar5 = (*(code *)pHVar4->__vtable->getSlot)(pHVar4,pHVar4);\r\n              Camera_SetFov(iVar5,0x1e,3,1.1100293,0.005,0.2,0.0);\r\n              iVar5 = *(int *)(iVar6 + 0x2b0);\r\n              *(undefined4 *)(iVar6 + 0x2f4) = 0x1e;\r\n              uVar21 = *(undefined4 *)(iVar5 + 0x14);\r\n              uVar2 = *(undefined4 *)(iVar5 + 0x18);\r\n              uVar3 = *(undefined4 *)(iVar5 + 0x1c);\r\n              auVar19 = _lqc2(*(undefined1 (*) [16])(iVar6 + 0x210));\r\n              *(undefined4 *)(iVar6 + 0x290) = *(undefined4 *)(iVar5 + 0x10);\r\n              *(undefined4 *)(iVar6 + 0x294) = uVar21;\r\n              *(undefined4 *)(iVar6 + 0x298) = uVar2;\r\n              *(undefined4 *)(iVar6 + 0x29c) = uVar3;\r\n              auVar18 = _lqc2(*(undefined1 (*) [16])(iVar5 + 0x10));\r\n              auVar18 = _vsub(auVar19,auVar18);\r\n              *(uint *)(iVar6 + 0x2d8) = *(uint *)(iVar6 + 0x2d8) | 2;\r\n              auVar18 = _sqc2(auVar18);\r\n              *(undefined1 (*) [16])(iVar6 + 0x2a0) = auVar18;\r\n            }\r\n            GB_VehicleExitDriver(lVar7,pHVar4,0,0);\r\n            *(Hero **)(iVar6 + 0x32c) = pHVar4;\r\n          }\r\n          GB_VehicleAssignPassenger(lVar7,pHVar4);\r\n        }\r\n      }\r\n    }\r\n    break;\r\n  case 4:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    if (lVar7 != 0) {\r\n      GB_VehicleExitDriver(lVar7,pHVar4,0,0);\r\n    }\r\n    break;\r\n  case 5:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    if (lVar7 != 0) {\r\n      GB_VehicleExitPassenger(lVar7,pHVar4,0,0);\r\n    }\r\n    break;\r\n  case 6:\r\n    if ((char)tNW_Info.SessionMasterClientIndex == '\\0') {\r\n      return;\r\n    }\r\n    uVar8 = GB_GetVehicleFromUID(uVar12);\r\n    iVar6 = *(int *)((int)uVar8 + 0x2b0);\r\n    if (*(char *)(iVar6 + 0x67) != '\\0') {\r\n      return;\r\n    }\r\n    if (DAT_0022267c <= *(float *)(iVar6 + 0x18)) {\r\n      iVar6 = DAT_002206d8;\r\n    }\r\n    else {\r\n      iVar6 = DAT_002206dc;\r\n    }\r\n    local_c0[0] = tNW_Info.LastTrueNetFrameTime + iVar6;\r\n    uVar11 = 7;\r\n    goto LAB_0061674c;\r\n  case 7:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    if (lVar7 != 0) {\r\n      iVar6 = *(int *)((int)lVar7 + 0x2b0);\r\n      if ((iVar6 != 0) && (*(char *)(iVar6 + 0x67) == '\\0')) {\r\n        *(undefined1 *)(iVar6 + 0x67) = 9;\r\n        *(uint *)((int)lVar7 + 0x2c8) = local_c0[0];\r\n      }\r\n    }\r\n    break;\r\n  case 8:\r\n    iVar6 = 0;\r\n    if (0 < DAT_002206c4) {\r\n      puVar10 = &DAT_00359e60;\r\n      do {\r\n        iVar6 = iVar6 + 1;\r\n        if ((long)(short)puVar10[0xb9] == (long)(int)local_c0[0]) {\r\n          *puVar10 = uVar12;\r\n          return;\r\n        }\r\n        puVar10 = puVar10 + 0xd0;\r\n      } while (iVar6 < DAT_002206c4);\r\n    }\r\n    break;\r\n  case 9:\r\n    if (pHVar4->isLocal == '\\0') {\r\n      return;\r\n    }\r\n    uVar8 = GB_GetVehicleFromUID(uVar12);\r\n    if (((*(int *)(&DAT_00002f18 + (int)pHVar4) != 1) &&\r\n        (*(int *)(&DAT_00002f18 + (int)pHVar4) != 4)) ||\r\n       (lVar7 = GB_VehicleCheckAllowDriver((int)uVar8,pHVar4), lVar7 == 0)) {\r\n      GB_VehicleSendMessage(uVar8,local_c0[0],0xb,tNW_Info.onlyLocalPlayers);\r\n      return;\r\n    }\r\n    uVar11 = 2;\r\n    goto LAB_0061674c;\r\n  case 10:\r\n    if (pHVar4 == (Hero *)0x0) {\r\n      return;\r\n    }\r\n    if (pHVar4->isLocal == '\\0') {\r\n      return;\r\n    }\r\n    uVar8 = GB_GetVehicleFromUID(uVar12);\r\n    if ((1 < *(int *)(&DAT_00002f18 + (int)pHVar4) - 2U) ||\r\n       (lVar7 = GB_VehicleCheckAllowPassenger(uVar8,pHVar4), lVar7 == 0)) {\r\n      GB_VehicleSendMessage(uVar8,local_c0[0],0xc,tNW_Info.onlyLocalPlayers);\r\n      return;\r\n    }\r\n    uVar11 = 3;\r\nLAB_0061674c:\r\n    GB_VehicleSendMessage(uVar8,local_c0[0],uVar11,0xffffffffffffffff);\r\n    break;\r\n  case 0xb:\r\n    if ((char)tNW_Info.SessionMasterClientIndex != '\\0') {\r\n      ClearLocalPlayersWithThisFlag(1,uVar12);\r\n      iVar6 = GB_GetVehicleFromUID(uVar12);\r\n      *(undefined4 *)(iVar6 + 0x2f8) = 0;\r\n    }\r\n    break;\r\n  case 0xc:\r\n    if ((char)tNW_Info.SessionMasterClientIndex != '\\0') {\r\n      ClearLocalPlayersWithThisFlag(2,uVar12);\r\n      iVar6 = GB_GetVehicleFromUID(uVar12);\r\n      *(undefined4 *)(iVar6 + 0x300) = 0;\r\n    }\r\n    break;\r\n  case 0xd:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    if (lVar7 != 0) {\r\n      iVar6 = *(int *)((int)lVar7 + 0x2b0);\r\n      if ((iVar6 != 0) && (*(char *)(iVar6 + 0x67) == '\\0')) {\r\n        *(undefined1 *)(iVar6 + 0x67) = 0xb;\r\n        *(undefined4 *)((int)lVar7 + 0x2c8) = 0xb4;\r\n      }\r\n    }\r\n    break;\r\n  case 0xe:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    iVar5 = (int)lVar7;\r\n    iVar6 = *(int *)(iVar5 + 0x324);\r\n    if ((lVar7 != 0) && (*(int *)(iVar5 + 0x2b0) != 0)) {\r\n      if ((int)local_c0[0] < 0) {\r\n        fVar15 = *(float *)(iVar5 + 0x2e8);\r\n      }\r\n      else {\r\n        fVar15 = *(float *)(iVar5 + 0x2e8);\r\n      }\r\n      fVar17 = (float)local_c0[0];\r\n      if (fVar17 < fVar15) {\r\n        MB_StartColorFlash(*(undefined4 *)(iVar5 + 0x2b0),1,0,0);\r\n        pcVar1 = *(code **)(iVar6 + 0x98);\r\n        if (pcVar1 == (code *)0x0) {\r\n          *(float *)(iVar5 + 0x2e8) = fVar17;\r\n        }\r\n        else {\r\n          (*pcVar1)(*(undefined4 *)(iVar5 + 0x2b0));\r\n          *(float *)(iVar5 + 0x2e8) = fVar17;\r\n        }\r\n        if (*(int *)(iVar5 + 0x314) < (int)param_2[1]) {\r\n          *(uint *)(iVar5 + 0x314) = param_2[1];\r\n        }\r\n      }\r\n    }\r\n    break;\r\n  case 0xf:\r\n    lVar7 = GB_GetVehicleFromUID(uVar12);\r\n    if (((lVar7 != 0) && (iVar6 = (int)lVar7, *(int *)(iVar6 + 0x2b0) != 0)) &&\r\n       (fVar15 = *(float *)(iVar6 + 0x2ec), fVar17 = (float)local_c0[0] * 0.01,\r\n       fVar15 = (float)((int)fVar17 * (uint)(fVar17 < fVar15) |\r\n                       (int)fVar15 * (uint)(fVar17 >= fVar15)), *(float *)(iVar6 + 0x2e8) < fVar15))\r\n    {\r\n      MB_StartColorFlash(*(undefined4 *)(iVar6 + 0x2b0),1,0xffffffffffffffff,0);\r\n      lVar7 = MB_GetRandomShadowPoints\r\n                        (*(undefined4 *)(iVar6 + 0x2b0),0x70000000,200,0xffffffffffffffff);\r\n      if (lVar7 != 0) {\r\n        uVar12 = 0;\r\n        iVar5 = MB_rand(10);\r\n        iVar14 = 0x70000000;\r\n        auVar18 = _vmaxbc(in_vf0,in_vf0);\r\n        local_70 = _sqc2(auVar18);\r\n        local_80 = 0x3e800000;\r\n        uStack_7c = 0;\r\n        uStack_78 = (undefined4)extraout_v0_udw;\r\n        uStack_74 = (undefined4)((ulong)extraout_v0_udw >> 0x20);\r\n        local_90 = 0xbd088889;\r\n        uStack_8c = 0xffffffff;\r\n        uStack_88 = (undefined4)in_a0_udw;\r\n        uStack_84 = (undefined4)((ulong)in_a0_udw >> 0x20);\r\n        pauVar13 = (undefined1 (*) [16])&DAT_70000000;\r\n        do {\r\n          auVar18 = _lqc2(*pauVar13);\r\n          auVar19 = _lqc2(*(undefined1 (*) [16])(*(int *)(iVar6 + 0x2b0) + 0x10));\r\n          auVar18 = _vsub(auVar18,auVar19);\r\n          local_60 = _sqc2(auVar18);\r\n          fVar17 = (float)MB_randRange(0x40000000,0x40800000);\r\n          auVar18 = _lqc2(local_60);\r\n          auVar20 = _vmove(auVar18);\r\n          auVar18 = _lqc2(local_70);\r\n          auVar19 = _vmove(auVar20);\r\n          auVar19 = _vmul(auVar19,auVar19);\r\n          _vaddabc(auVar19,auVar19);\r\n          auVar19 = _vmaddbc(auVar18,auVar19);\r\n          auVar18 = _qmtc2(fVar17 * 0.016666668);\r\n          _sqc2(auVar19);\r\n          _vrsqrt(auVar18,auVar19);\r\n          auVar18 = _qmfc2(auVar19._0_4_);\r\n          if (auVar18._0_8_ == 0) {\r\n            auVar19 = _vsub(in_vf0,in_vf0);\r\n            auVar18 = _vmove(auVar19);\r\n          }\r\n          else {\r\n            uVar21 = _vwaitq();\r\n            auVar18 = _vmove(auVar20);\r\n            auVar19 = _vmulq(auVar18,uVar21);\r\n            auVar18 = _vmove(auVar19);\r\n          }\r\n          auVar20._4_4_ = uStack_7c;\r\n          auVar20._0_4_ = local_80;\r\n          auVar20._8_4_ = uStack_78;\r\n          auVar20._12_4_ = uStack_74;\r\n          auVar20 = _lqc2(auVar20);\r\n          auVar20 = _vmulbc(auVar18,auVar20);\r\n          _sqc2(auVar20);\r\n          auVar18._4_4_ = uStack_8c;\r\n          auVar18._0_4_ = local_90;\r\n          auVar18._8_4_ = uStack_88;\r\n          auVar18._12_4_ = uStack_84;\r\n          auVar18 = _lqc2(auVar18);\r\n          auVar18 = _vaddbc(auVar20,auVar18);\r\n          local_b0 = _sqc2(auVar19);\r\n          local_a0 = _sqc2(auVar18);\r\n          iVar16 = MB_randRange(0x3d4ccccd,0x3e19999a);\r\n          auVar19._0_8_ = (long)iVar16 << 0x20;\r\n          auVar19._8_8_ = extraout_v0_udw_00;\r\n          _lqc2(local_b0);\r\n          auVar18 = _pcpyld(auVar19,in_zero_qw);\r\n          _lqc2(local_a0);\r\n          auVar18 = _qmtc2(auVar18._0_4_);\r\n          auVar19 = _vmove(auVar18);\r\n          auVar18 = _qmfc2(auVar19._0_4_);\r\n          auVar18 = _pcpyud(auVar18,auVar18);\r\n          auVar18 = _prot3w(auVar18);\r\n          local_b0 = _sqc2(auVar19);\r\n          auVar9._8_8_ = auVar18._8_8_;\r\n          auVar9._0_8_ = (long)(int)(auVar18._0_4_ + auVar18._0_4_) << 0x20;\r\n          auVar18 = _pcpyld(auVar9,in_zero_qw);\r\n          auVar18 = _qmtc2(auVar18._0_4_);\r\n          auVar18 = _vmove(auVar18);\r\n          local_a0 = _sqc2(auVar18);\r\n          if ((uVar12 & 7) == 7) {\r\n            iVar5 = MB_rand(10);\r\n          }\r\n          SpawnPart_002(iVar14,local_b0,local_a0,0xffffffffffffffff,0xffffff,iVar5 + 5,iVar5 + 0x14,\r\n                        iVar5 + 10);\r\n          uVar12 = uVar12 + 1;\r\n          iVar14 = iVar14 + 0x10;\r\n          pauVar13 = pauVar13 + 1;\r\n        } while ((int)uVar12 < 200);\r\n      }\r\n      *(float *)(iVar6 + 0x2e8) = fVar15;\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n",
+  "callee_count": 18,
+  "callees": [
+    {
+      "name": "Camera_SetFov",
+      "address": "004aea90"
+    },
+    {
+      "name": "ClearLocalPlayersWithThisFlag",
+      "address": "00615df8"
+    },
+    {
+      "name": "GB_GetHeroFromUID",
+      "address": "005cd480"
+    },
+    {
+      "name": "GB_GetVehicleFromUID",
+      "address": "00616c50"
+    },
+    {
+      "name": "GB_VehicleAssignDriver",
+      "address": "006158e8"
+    },
+    {
+      "name": "GB_VehicleAssignPassenger",
+      "address": "006154c0"
+    },
+    {
+      "name": "GB_VehicleCheckAllowDriver",
+      "address": "006187d8"
+    },
+    {
+      "name": "GB_VehicleCheckAllowPassenger",
+      "address": "00618aa0"
+    },
+    {
+      "name": "GB_VehicleExitDriver",
+      "address": "00615b68"
+    },
+    {
+      "name": "GB_VehicleExitPassenger",
+      "address": "00615678"
+    },
+    {
+      "name": "GB_VehicleSendMessage",
+      "address": "00615408"
+    },
+    {
+      "name": "Help_QueueMessageOnce",
+      "address": "004e3900"
+    },
+    {
+      "name": "MB_GetRandomShadowPoints",
+      "address": "005132e8"
+    },
+    {
+      "name": "MB_StartColorFlash",
+      "address": "00506960"
+    },
+    {
+      "name": "MB_rand",
+      "address": "005006d0"
+    },
+    {
+      "name": "MB_randRange",
+      "address": "00500748"
+    },
+    {
+      "name": "SpawnPart_002",
+      "address": "00529f60"
+    },
+    {
+      "name": "read",
+      "address": "00611880"
+    }
+  ],
+  "revision": {
+    "token": "1792630841295:8d69acb2:125",
+    "epoch": "8d69acb2",
+    "modification_number": 125,
+    "saved_time": 1792630841295,
+    "unsaved_changes": true,
+    "decompiled": true
+  },
+  "resolved_function": {
+    "name": "HandleEvent",
+    "address": "006160c8"
+  }
+}

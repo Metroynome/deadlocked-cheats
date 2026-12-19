@@ -1,0 +1,218 @@
+[
+  {
+    "name": "pumaGetVehicleBase",
+    "address": "00453740",
+    "retail_size": 12,
+    "compiled_size": 12,
+    "exact_match": true
+  },
+  {
+    "name": "pumaGetExitGroundHeight",
+    "address": "0045b190",
+    "retail_size": 20,
+    "compiled_size": 20,
+    "exact_match": true
+  },
+  {
+    "name": "pumaCheckSpecialEnterRules",
+    "address": "0045b1a8",
+    "retail_size": 16,
+    "compiled_size": 16,
+    "exact_match": true
+  },
+  {
+    "name": "pumaCheckSpecialExitRules",
+    "address": "0045b1b8",
+    "retail_size": 16,
+    "compiled_size": 16,
+    "exact_match": true
+  },
+  {
+    "name": "pumaSetAutoSpawn",
+    "address": "0045b1c8",
+    "retail_size": 12,
+    "compiled_size": 12,
+    "exact_match": true
+  },
+  {
+    "name": "pumaIsPlayerLockedIn",
+    "address": "0045b1d8",
+    "retail_size": 48,
+    "compiled_size": 48,
+    "exact_match": true
+  },
+  {
+    "name": "pumaGetPassengerCameraPosition",
+    "address": "00459bb0",
+    "retail_size": 52,
+    "compiled_size": 52,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleInitInstance",
+    "address": "005cf2e0",
+    "retail_size": 8,
+    "compiled_size": 8,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleUpdate",
+    "address": "005cf2e8",
+    "retail_size": 8,
+    "compiled_size": 8,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleGetMoby",
+    "address": "0061bf80",
+    "retail_size": 8,
+    "compiled_size": 8,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleFriendlyToTeam",
+    "address": "0061bf50",
+    "retail_size": 36,
+    "compiled_size": 36,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleGetTeam",
+    "address": "0061bf78",
+    "retail_size": 8,
+    "compiled_size": 8,
+    "exact_match": true
+  },
+  {
+    "name": "vehicleNotifyChildSpawned",
+    "address": "005cf2c8",
+    "retail_size": 8,
+    "compiled_size": 8,
+    "exact_match": true
+  },
+  {
+    "name": "pumaHasDriver",
+    "address": "0045a6d0",
+    "retail_size": 20,
+    "compiled_size": 20,
+    "exact_match": true
+  },
+  {
+    "name": "pumaNotifyGroundedDriver",
+    "address": "004562c0",
+    "retail_size": 64,
+    "compiled_size": 64,
+    "exact_match": true
+  },
+  {
+    "name": "pumaSetActiveCollision",
+    "address": "004536d0",
+    "retail_size": 108,
+    "compiled_size": 108,
+    "exact_match": true
+  },
+  {
+    "name": "pumaDestroyTireEffects",
+    "address": "00453df8",
+    "retail_size": 80,
+    "compiled_size": 80,
+    "exact_match": true
+  },
+  {
+    "name": "pumaResetPassengerCameraTimer",
+    "address": "004538c8",
+    "retail_size": 12,
+    "compiled_size": 12,
+    "exact_match": true
+  },
+  {
+    "name": "pumaReinitPhysics",
+    "address": "00454530",
+    "retail_size": 452,
+    "compiled_size": 556,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "d0ffbd27",
+    "compiled_word_bytes": "60ffbd27"
+  },
+  {
+    "name": "pumaInit",
+    "address": "0045b208",
+    "retail_size": 712,
+    "compiled_size": 852,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "d0ffbd27",
+    "compiled_word_bytes": "50ffbd27"
+  },
+  {
+    "name": "pumaUpdate",
+    "address": "0045b510",
+    "retail_size": 1960,
+    "compiled_size": 1256,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "60ffbd27",
+    "compiled_word_bytes": "30ffbd27"
+  },
+  {
+    "name": "pumaDamageReact",
+    "address": "00453750",
+    "retail_size": 376,
+    "compiled_size": 248,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "d0ffbd27",
+    "compiled_word_bytes": "80ffbd27"
+  },
+  {
+    "name": "pumaUpdateRemoteVehicle",
+    "address": "00458558",
+    "retail_size": 872,
+    "compiled_size": 864,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "90ffbd27",
+    "compiled_word_bytes": "40ffbd27"
+  },
+  {
+    "name": "pumaUpdateFrontWheelCompression",
+    "address": "004588c0",
+    "retail_size": 240,
+    "compiled_size": 120,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "2d308000",
+    "compiled_word_bytes": "c0ffbd27"
+  },
+  {
+    "name": "pumaUpdateRearWheelCompression",
+    "address": "004589b0",
+    "retail_size": 248,
+    "compiled_size": 144,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "2d308000",
+    "compiled_word_bytes": "c0ffbd27"
+  },
+  {
+    "name": "pumaUpdateVisuals",
+    "address": "004599a8",
+    "retail_size": 516,
+    "compiled_size": 768,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "c0ffbd27",
+    "compiled_word_bytes": "30ffbd27"
+  },
+  {
+    "name": "pumaAlignToGround",
+    "address": "0045b088",
+    "retail_size": 264,
+    "compiled_size": 256,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "a0ffbd27",
+    "compiled_word_bytes": "70ffbd27"
+  }
+]

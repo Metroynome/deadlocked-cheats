@@ -1,0 +1,153 @@
+[
+  {
+    "name": "hoverbikeGetVehicleBase",
+    "address": "00465040",
+    "retail_size": 12,
+    "compiled_size": 12,
+    "exact_match": true
+  },
+  {
+    "name": "hoverbikeUpdate",
+    "address": "0045ffc8",
+    "retail_size": 2180,
+    "compiled_size": 760,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "90ffbd27",
+    "compiled_word_bytes": "50ffbd27"
+  },
+  {
+    "name": "hoverbikeUpdatePhysics",
+    "address": "00465250",
+    "retail_size": 988,
+    "compiled_size": 1004,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "c0ffbd27",
+    "compiled_word_bytes": "60ffbd27"
+  },
+  {
+    "name": "hoverbikeGetExitGroundHeight",
+    "address": "00467288",
+    "retail_size": 12,
+    "compiled_size": 8,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "180080c4",
+    "compiled_word_bytes": "0800e003"
+  },
+  {
+    "name": "hoverbikeCheckSpecialEnterRules",
+    "address": "00467298",
+    "retail_size": 16,
+    "compiled_size": 16,
+    "exact_match": true
+  },
+  {
+    "name": "hoverbikeCheckSpecialExitRules",
+    "address": "004672a8",
+    "retail_size": 40,
+    "compiled_size": 36,
+    "exact_match": false,
+    "first_difference_offset": 8,
+    "retail_word_bytes": "05006014",
+    "compiled_word_bytes": "04006014"
+  },
+  {
+    "name": "hoverbikeSetAutoSpawn",
+    "address": "004672d0",
+    "retail_size": 12,
+    "compiled_size": 12,
+    "exact_match": true
+  },
+  {
+    "name": "hoverbikeIsPlayerLockedIn",
+    "address": "004672e0",
+    "retail_size": 40,
+    "compiled_size": 36,
+    "exact_match": false,
+    "first_difference_offset": 12,
+    "retail_word_bytes": "04006010",
+    "compiled_word_bytes": "03006010"
+  },
+  {
+    "name": "hoverbikeInit",
+    "address": "00460850",
+    "retail_size": 972,
+    "compiled_size": 720,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "b0ffbd27",
+    "compiled_word_bytes": "80ffbd27"
+  },
+  {
+    "name": "hoverbikeReinitPhysics",
+    "address": "00465050",
+    "retail_size": 508,
+    "compiled_size": 228,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "d0ffbd27",
+    "compiled_word_bytes": "c0ffbd27"
+  },
+  {
+    "name": "hoverbikeUpdateVisuals",
+    "address": "00467200",
+    "retail_size": 136,
+    "compiled_size": 208,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "e0ffbd27",
+    "compiled_word_bytes": "b0ffbd27"
+  },
+  {
+    "name": "hoverbikeUpdateRemoteVehicle",
+    "address": "00465ae8",
+    "retail_size": 868,
+    "compiled_size": 844,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "90ffbd27",
+    "compiled_word_bytes": "50ffbd27"
+  },
+  {
+    "name": "hoverbikeUpdateDriverAttack",
+    "address": "004657d0",
+    "retail_size": 788,
+    "compiled_size": 860,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "60ffbd27",
+    "compiled_word_bytes": "00ffbd27"
+  },
+  {
+    "name": "hoverbikeClearInput",
+    "address": "00461818",
+    "retail_size": 128,
+    "compiled_size": 144,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "e0ffbd27",
+    "compiled_word_bytes": "d0ffbd27"
+  },
+  {
+    "name": "hoverbikeIntegrateMovement",
+    "address": "00464938",
+    "retail_size": 376,
+    "compiled_size": 428,
+    "exact_match": false,
+    "first_difference_offset": 4,
+    "retail_word_bytes": "3000b0ff",
+    "compiled_word_bytes": "6000bfff"
+  },
+  {
+    "name": "hoverbikeSteer",
+    "address": "004612c0",
+    "retail_size": 1368,
+    "compiled_size": 1356,
+    "exact_match": false,
+    "first_difference_offset": 0,
+    "retail_word_bytes": "a0ffbd27",
+    "compiled_word_bytes": "30ffbd27"
+  }
+]

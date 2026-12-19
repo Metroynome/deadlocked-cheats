@@ -1,0 +1,33 @@
+Sarathos MP Hoverbike recovery
+
+Moby class: 0x2054 (8276)
+Class update table reference: 0x00249a84
+Main update: 0x0045ffc8
+Initialization: 0x00460850
+Vehicle interface: 0x00386bf0 (vehicle type 6)
+
+Interface callbacks
+0x88 GetVehicleBase          0x00465040
+0x90 ReinitPhysics            0x00465050
+0x94 UpdatePhysics            0x00465250
+0x98 DamageReact              0x00465630
+0x9c UpdateLocalDriverAttack   0x004657d0
+0xa4 UpdateRemoteVehicle       0x00465ae8
+0xa8 UpdateVisuals             0x00467200
+0xac GetExitGroundHeight       0x00467288
+0xb0 CheckSpecialEnterRules    0x00467298
+0xb4 CheckSpecialExitRules     0x004672a8
+0xbc SetAutoSpawn              0x004672d0
+0xc8 IsPlayerLockedIn          0x004672e0
+
+Run evidence/build.sh hoverbike-verify with the same PS2 toolchain
+as the Puma build. The current comparison reports 3/16 exact matches.
+See evidence/hoverbike-matching.json for each function's byte result.
+
+The C main update routes initialization to the recovered C initializer.
+The C physics dispatcher routes steering and movement integration to
+their recovered C candidates. Movement integration still calls the
+original collision and contact solvers. Visual dispatch, sound, camera,
+mount/dismount and projectile paths still depend on retail helpers.
+DamageReact and the remaining leaf solvers need recovery. The Hoverbike
+candidates have not been installed or tested in PCSX2.

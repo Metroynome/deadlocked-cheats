@@ -1,0 +1,32 @@
+Puma smoke test for PCSX2
+
+Run from vehicles/ with the PS2 compiler, PS2SDK, Python 3, and libdl.a:
+  EE_CC=/path/to/ee-gcc PS2SDK=/path/to/ps2sdk sh evidence/build.sh cheat
+
+Append build/puma-sarathos.pnach to the PCSX2 cheats file named for
+your game's CRC. Enable cheats, load an offline Sarathos MP match with
+a Puma, then enter and exit it on flat and uneven terrain. Compare the
+dismount with cheats disabled. Reload the map between runs so its
+overlay is loaded fresh. In the EE debugger, the patched function
+starts at 0x0045b190. The two conditions check the retail callback
+pointer in the Sarathos Puma interface before writing the replacement.
+
+This tests the recovered exit ground height callback. Its C body fits
+the original slot and uses a different instruction schedule. The default
+build command runs strict byte verification separately.
+
+Bulk Sarathos MP test
+
+Build with sh evidence/build.sh bulk-test. The linked libdl payload and
+retail entry checks are stored in build/puma-bulk.json. With the local
+PCSX2 MCP bridge running and Sarathos MP loaded, use:
+
+  python evidence/bulk-live.py apply --bridge PATH_TO_DIST_INDEX_JS
+  python evidence/bulk-live.py verify --bridge PATH_TO_DIST_INDEX_JS
+  python evidence/bulk-live.py restore --bridge PATH_TO_DIST_INDEX_JS
+
+The live test redirects 27 entry points, including update8292. These
+are the ordinary compiled C builds and include experimental routines.
+The redirect set applies to the current loaded overlay. Restore the
+entry points before changing maps. The original entry bytes are kept
+in build/puma-bulk-rollback.json for the active session.
